@@ -1,0 +1,47 @@
+# Compiled binaries
+svm_integration
+*.o
+*.obj
+*.exe
+
+# Build directory
+build/
+output/
+
+# Data files (large)
+data/
+cifar-10-batches-bin/
+*.bin
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.so
+.env
+venv/
+ENV/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
