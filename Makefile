@@ -17,11 +17,13 @@ COLAB_ARCH = -gencode arch=compute_75,code=sm_75
 
 # Directories
 SRC_DIR = src
+INCLUDE_DIR = include
 BUILD_DIR = build
 OUTPUT_DIR = output
 
 # Source files
 MAIN_SRC = $(SRC_DIR)/main.cu
+CPP_SRCS = $(SRC_DIR)/cifar10.cpp
 
 # Target
 TARGET = svm_integration
@@ -49,8 +51,8 @@ dirs:
 	@mkdir -p $(OUTPUT_DIR)
 
 # Main target
-$(TARGET): $(MAIN_SRC)
-	$(NVCC) $(NVCC_FLAGS) $(CUDA_ARCH) -I$(SRC_DIR) -o $@ $<
+$(TARGET): $(MAIN_SRC) $(CPP_SRCS)
+	$(NVCC) $(NVCC_FLAGS) $(CUDA_ARCH) -I$(INCLUDE_DIR) -I$(SRC_DIR) -o $@ $(MAIN_SRC) $(CPP_SRCS) -x cu
 
 # Clean
 clean:

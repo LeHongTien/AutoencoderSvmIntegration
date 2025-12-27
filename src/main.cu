@@ -14,6 +14,10 @@
 
 #include "common.h"
 #include "cifar10.h"
+#include "autoencoder_gpu.h"
+#include "svm_gpu.h"
+
+// Include CUDA implementations
 #include "autoencoder_gpu.cu"
 #include "svm_gpu.cu"
 

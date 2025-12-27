@@ -6,16 +6,37 @@ Phân loại CIFAR-10 sử dụng đặc trưng từ Autoencoder với SVM đư�
 
 ```
 SvmIntegration/
+├── include/
+│   ├── common.h          # Định nghĩa chung, utilities (Timer, ProgressBar, CUDA_CHECK)
+│   ├── cifar10.h         # CIFAR-10 loader declarations
+│   ├── autoencoder_gpu.h # GPU Autoencoder declarations
+│   └── svm_gpu.h         # SVM GPU declarations
 ├── src/
-│   ├── common.h          # Định nghĩa chung, utilities
-│   ├── cifar10.h         # CIFAR-10 loader
-│   ├── autoencoder.h     # Encoder (inference only)
-│   ├── svm_gpu.cu        # SVM CUDA kernels
-│   └── main.cu           # Chương trình chính
+│   ├── main.cu           # Chương trình chính
+│   ├── cifar10.cpp       # CIFAR-10 loader implementation
+│   ├── autoencoder_gpu.cu # GPU Autoencoder implementation
+│   └── svm_gpu.cu        # SVM CUDA kernels implementation
 ├── Makefile              # Build script
+├── train_svm_cuml.py     # Python SVM training with cuML
 ├── visualize.py          # Python visualization
-├── SVM_Integration_Colab.ipynb  # Notebook hướng dẫn
+├── visualize_reconstruction.py
 └── README.md
+```
+
+## Build trên Google Colab
+
+```bash
+# Clone hoặc upload project
+cd SvmIntegration
+
+# Detect GPU architecture
+arch=$(nvidia-smi --query-gpu=compute_cap --format=csv,noheader | head -1 | tr -d '.')
+
+# Build
+nvcc -std=c++17 -O3 -arch=sm_${arch} -Iinclude -Isrc -o svm_integration src/main.cu src/cifar10.cpp -x cu
+
+# Run feature extraction
+./svm_integration extract ./data/cifar-10-batches-bin ./weights/autoencoder_best.bin ./output
 ```
 
 ## Pipeline
